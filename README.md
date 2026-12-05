@@ -1,60 +1,67 @@
-**NullStudio**
+# NullStudio
 
-TypeScript, HTML5 Canvas 2D (`SpatialGrid`), Yjs CRDTs and Node.js WebSocket offering an offline first collaborative whiteboard and automation studio.
+An offline-first collaborative canvas and runnable workflow studio built with **TypeScript**, **HTML5 Canvas 2D (`SpatialGrid`)**, **Yjs CRDTs**, and **Node.js WebSocket persistence**.
 
-[![CRDT Tests](https://img.shields.io/badge/CRDT%20Tests-7%2F7%20Passed-brightgreen)](tests/crdt/acceptance.test.js) [![Features Tests](https://img.shields.io/bridge/Feature%20Tests-6%2F6%20Passed-brightgreen)](tests/features_test.js) [![Scalability](https://img.shields.io/badge/10%2C000%20Objects-0.10ms%20Query-blue)](tests/benchmark_scale.js) [![PWA](https://img.shields.io/badge/PWA-Offline%20Ready-informational)](manifest.json)
+[![CRDT Acceptance Tests](https://img.shields.io/badge/CRDT%20Tests-7%2F7%20Passed-brightgreen)](tests/crdt/acceptance.test.js)
+[![Feature Tests](https://img.shields.io/badge/Feature%20Tests-6%2F6%20Passed-brightgreen)](tests/features_test.js)
+[![Scale Benchmark](https://img.shields.io/badge/10%2C000%20Objects-0.10ms%20Query-blue)](tests/benchmark_scale.js)
+[![PWA](https://img.shields.io/badge/PWA-Offline%20Ready-informational)](manifest.json)
+
 ---
-Key Capabilities
 
-1. Realtime and Offline CRDTs
-- Yjs Centralised Data Store: Clients synchronise through a ‘y-websocket’ central data transmission point. Optional additional data sharing includes y-webrtc for peer-to-peer, and y-indexeddb for browser local storage.
-- Fine-grained Text Synchronisation: Simultaneous typing within a shared note causes clients to combine text changes one character at a time using Y.Text.
-- Personalised Undo/Redo: Only your own edits may be undone/redone (LOCAL_ORIGIN). Peer edits are unaffected.
-- Scalar Value Discrepancy Highlighting: Where two users specify differing scalar attributes (x, y, width, height and colour) the system shows which attribute was accepted and which rejected. Users may then toggle between these options.
-- Collaborative Features & Evaluation: Live peer pointer indicators, per-object commenting functionality, limited voting and ranked outcomes, task allocation and a split-screen Alice/Bob interface. Additionally, a 1000-worker concurrency simulation is available.
+## Main Features
 
-2. Graphical Automation Engine (DAG)
-- Topological Execution: Nodes are processed according to their topological sequence using Kahn’s algorithm. Cycles within graphs are also detected.
-- Simulation and Live HTTP Operation: Graph sequencing and data can be analysed in simulation mode and executed in live mode to trigger actual HTTP/webhook actions.
-- Simulation and Dead-Letter Drawer: Faults can be simulated to analyse error management. Failed data can be examined and re-executed using the dead-letter drawer.
-- Natural Language Automation Design: Simply enter text to autonomously create and link together a multi-stage automation on the canvas.
+### 1. Live & Offline CRDTs
+- **Yjs as One Source of Truth**: Every client converges to the same state via the `y-websocket` relay, optional `y-webrtc` peer-to-peer transport, and `y-indexeddb` browser storage.
+- **Text Merging Down to the Letter**: When two people type in the same note at once, edits blend character-by-character using `Y.Text`.
+- **Undo / Redo That Stays Yours**: `Ctrl+Z` and `Ctrl+Y` roll back or replay only your own local changes (`LOCAL_ORIGIN`) while leaving peer work untouched.
+- **Conflict Badges You Can Click**: When scalar values clash (`x`, `y`, `width`, `height`, `color`), you see which value won and which lost—one click restores the alternative.
+- **Working Together & Testing It**: Live peer cursors, object-level comment threads, capped voting rounds with ranked results, task assignments, dual-client view (`Alice` & `Bob`), and a 1,000-worker concurrency simulation.
 
-3. Whiteboard Composition (Local-First)
-- Whiteboard Summary: Highlights core ideas, decisions, tasks and potential issues. Export to Markdown is enabled.
-- Mind Mapping: Radial mind-maps may be created and auto-linked.
-- Semantics-based Grouping & Near-Duplicate Detection: Notes are organised thematically based on semantic likeness. Near-duplicates are recognised, allowing safe amalgamation.
-- Kanban Task Creation: Post whiteboard review, notes can be transformed into Kanban style tasks for task allocation.
+### 2. Visual Workflow Automation (DAG Engine)
+- **Runs in Order**: Connected canvas nodes execute in topological order using Kahn's algorithm, with built-in cycle detection.
+- **Dry-Run vs. Live HTTP**: Dry-run checks graph order and payloads locally; live mode dispatches real HTTP/webhook steps.
+- **Chaos Mode & Dead-Letter Queue (DLQ)**: Inject failures to test error handling, inspect failed payloads, and replay steps from the DLQ drawer.
+- **Build Workflows With Plain Words**: Type a prompt to generate a connected multi-step pipeline directly on the canvas.
 
-4. Graphics, Templates & Output
-- Whiteboard Functionality: Multi-selection, object alignment and spacing, eight-way object resizing, rotation, grid snapping, intelligent alignment aids and straight, angled and curved linking.
-- 13 Pre-designed Templates: Including brainstorming, SWOT, Business Model Canvas, Kanban, User Journey, Mind Map, Decision Flowchart, System Architecture, Roadmap, Sprint Planning, Incident Management, Onboarding and Payment Flow.
-- Slideshow View: Enables full screen slideshow output including camera transition effects, a slide number indicator and presenter notes.
-- Six Output Types: High-definition PNG, vector graphics (SVG), printable PDF, Markdown Notes, importable Schema v2 JSON and CSV tasks file.
+### 3. Canvas Synthesis (Local-First)
+- **Board Summarizer**: Generates key points, decisions, action items, risks, and next steps, with Markdown export.
+- **Mind Map Generator**: Builds radial mind maps and automatically places connectors.
+- **Semantic Clustering & Duplicate Detection**: Groups related notes by word similarity and flags near-duplicates so you can merge them safely.
+- **Task Extraction**: Converts board notes into assignable Kanban tasks after review.
 
-5. Spatial Display and Server Storage
-- 2D Spatial Grid: Combines frustum culling (SpatialGrid) with a dot lattice. Radar-style mini-map and real-time display of metrics such as frames per second, frame duration and totals/visible and culled object numbers are also provided.
-- Persistent Back-up Data: An append-only .bin log of updates is maintained. Snapshot data compression is available. Server data is backed-up to ./data/backups/. Role Based Access Control (RBAC) is enabled (editor and viewer roles).
+### 4. Diagramming, Templates & Export
+- **Canvas Tools**: Marquee multi-select, align and distribute, 8-point resize, rotation, snap-to-grid, smart alignment guides, and straight / elbow / curved connectors.
+- **13 Built-In Templates**: Brainstorming, SWOT, Business Model Canvas, Kanban, User Journey, Mind Map, Decision Flowchart, System Architecture, Roadmap, Sprint Planning, Incident Response, Onboarding, and Payment Flow.
+- **Presentation Mode**: Fullscreen slides with camera transitions, a slide counter, and speaker notes.
+- **6 Export Formats**: High-Res PNG, Vector SVG, Printable PDF, Markdown Notes, Schema v2 JSON (with import), and Tasks CSV.
+
+### 5. Spatial Rendering & Server Persistence
+- **2D Spatial Grid**: Viewport frustum culling (`SpatialGrid`) paired with a dot grid, radar minimap, and a live telemetry HUD (frame rate, frame time, total/visible/culled counts).
+- **Durable Server Backups**: Append-only `.bin` update journals with snapshot compaction in `./data/backups/`, plus query-token RBAC (`editor` vs. `viewer`).
+
 ---
-Getting Started
-System Requirements
 
-- Node.js 18+
-- npm 9+
+## Quick Start
 
-1. Installation
+### Prerequisites
+- **Node.js** v18+
+- **npm** v9+
+
+### 1. Install
 ```bash
 git clone https://github.com/Krishnacymk/nullstudio.git
 cd nullstudio
 npm install
 ```
 
-2. Environment Setup (optional)
+### 2. Configure Environment (Optional)
 ```bash
 cp .env.example .env
 # Optional: set GEMINI_API_KEY, PORT, DATA_DIR, or webhook URLs
 ```
 
-3. Local Execution
+### 3. Run Locally
 ```bash
 # Development client (Vite, http://localhost:5173)
 npm run dev
@@ -63,8 +70,10 @@ npm run dev
 npm run build
 npm run start
 ```
+
 ---
-Automated Testing and Evaluation
+
+## Automated Tests & Benchmarks
 
 ```bash
 # CRDT 7-case acceptance suite
@@ -84,38 +93,40 @@ npm run test:1000
 # Run full test suite
 npm run test:all
 ```
+
 ---
 
-Shortcuts
+## Keyboard Shortcuts
 
-Shortcut | Function
---- | ---
-V | Select and marquee
-N | Note
-R | Box
-C | Circle
-T | Text
-L | Arrow link
-F | Slide frame
-H / Spacebar + drag | Camera panning
-0 | Auto-scale
-Mouse wheel | Zoom
-Ctrl+Z / Cmd+Z | Individual undo
-Ctrl+Y / Cmd+Y | Redo
-Ctrl+D / Cmd+D | Copy selected
-Ctrl+G / Ctrl+Shift+G | Group/ungroup selected
-Ctrl+A / Cmd+A | Select all
-Delete / Backspace | Remove selected
-Escape | Deselect and/or end slideshow
+| Shortcut | Action |
+| :--- | :--- |
+| `V` | Select & marquee tool |
+| `N` | Sticky note |
+| `R` | Box / rectangle |
+| `C` | Circle |
+| `T` | Text |
+| `L` | Connector arrow |
+| `F` | Presentation slide frame |
+| `H` / `Space + Drag` | Pan camera |
+| `0` | Fit content to screen |
+| `Wheel` | Zoom in / out |
+| `Ctrl+Z` / `Cmd+Z` | Isolated undo |
+| `Ctrl+Y` / `Cmd+Y` | Redo |
+| `Ctrl+D` / `Cmd+D` | Duplicate selected |
+| `Ctrl+G` / `Ctrl+Shift+G` | Group / ungroup selected |
+| `Ctrl+A` / `Cmd+A` | Select all |
+| `Delete` / `Backspace` | Delete selected |
+| `Escape` | Clear selection / exit presentation |
+
 ---
 
-Scalability Evaluation (npm run test:scale)
+## Scale Benchmark (`npm run test:scale`)
 
-Carried out locally using node tests/benchmark_scale.js:
+Measured locally via `node tests/benchmark_scale.js`:
 
-Object Count | CRDT Addition Time | Viewport Query Duration | Update Data Size
---- | --- | --- | ---
-500 | 24 ms | 0.273 ms | 102.4KB
-1000 | 30 ms | 0.139 ms | 206.5KB
-5000 | 133 ms | 0.080 ms | 1080.6KB
-10000 | 183 ms | 0.099 ms | 2177.6KB
+| Object Count | CRDT Insertion | Viewport Query Time | Serialized Update Size |
+| :--- | :--- | :--- | :--- |
+| **500** | 24 ms | 0.273 ms | 102.4 KB |
+| **1,000** | 30 ms | 0.139 ms | 206.5 KB |
+| **5,000** | 133 ms | 0.080 ms | 1,080.6 KB |
+| **10,000** | 183 ms | **0.099 ms** | 2,177.6 KB |
