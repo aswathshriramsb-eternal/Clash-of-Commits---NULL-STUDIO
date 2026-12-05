@@ -1,4 +1,4 @@
-NullStudio
+**NullStudio**
 
 TypeScript, HTML5 Canvas 2D (`SpatialGrid`), Yjs CRDTs and Node.js WebSocket offering an offline first collaborative whiteboard and automation studio.
 
