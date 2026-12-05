@@ -244,11 +244,11 @@ class CollaborativeCanvasApp {
     // Parse room name & distinct collaborator identity
     const urlParams = new URLSearchParams(window.location.search);
     const roomParam = urlParams.get('room') || 'hackathon';
-    const storedUser = localStorage.getItem('obsidian-studio-user');
+    const tabUser = sessionStorage.getItem('obsidian-studio-tab-user');
     const userNameParam =
-      urlParams.get('user') || storedUser || `User-${Math.random().toString(36).slice(2, 5).toUpperCase()}`;
-    if (!storedUser && !urlParams.get('user')) {
-      localStorage.setItem('obsidian-studio-user', userNameParam);
+      urlParams.get('user') || tabUser || `User-${Math.random().toString(36).slice(2, 5).toUpperCase()}`;
+    if (!tabUser && !urlParams.get('user')) {
+      sessionStorage.setItem('obsidian-studio-tab-user', userNameParam);
     }
 
     const palette = ['#3b82f6', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6', '#06b6d4'];
@@ -1234,6 +1234,7 @@ class CollaborativeCanvasApp {
       const input = modal.querySelector('#shareUserNameInput') as HTMLInputElement | null;
       const nextName = input?.value.trim();
       if (!nextName) return;
+      sessionStorage.setItem('obsidian-studio-tab-user', nextName);
       localStorage.setItem('obsidian-studio-user', nextName);
       app.store.setUserIdentity(nextName);
       app.engine.setLocalUser(nextName, app.store.userColor);
